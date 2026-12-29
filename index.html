@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil &amp; Meerab — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --sage: #a7b8a8;
+      --sage-deep: #859886;
+      --cream: #f8f6f2;
+      --paper: #fcfbf8;
+      --amber: #f28c1b;
+      --amber-dark: #d87408;
+      --plum: #5a2b46;
+      --ink: #2c2625;
+      --muted: #6e6361;
+      --seal-blush: #efc4be;
+      --seal-rim: #d79c94;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #171917;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--paper);
+      position: relative;
+      overflow-x: clip;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 201px));
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 43, 70, 0.22);
+      background: rgba(255, 252, 247, 0.92);
+      color: var(--plum);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Botanical Sage Envelope Gate */
+    .envelope-gate {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      max-width: 430px;
+      z-index: 40;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(62, 82, 65, 0.22), transparent 40%),
+        linear-gradient(170deg, #b3c4b4 0%, #96aa97 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 52px 24px 48px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .envelope-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .floral-corner {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .floral-tl {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid rgba(255, 255, 255, 0.75);
+      border-left: 2px solid rgba(255, 255, 255, 0.75);
+      border-top-left-radius: 75px;
+    }
+
+    .floral-tr {
+      top: 10px;
+      right: 10px;
+      border-top: 2px solid rgba(255, 255, 255, 0.75);
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      border-top-right-radius: 75px;
+    }
+
+    .floral-bl {
+      bottom: 10px;
+      left: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+      border-left: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom-left-radius: 75px;
+    }
+
+    .floral-br {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom-right-radius: 75px;
+    }
+
+    .flap-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .flap-lines::before,
+    .flap-lines::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 72%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .flap-lines::before {
+      left: 0;
+      transform: rotate(36deg);
+      transform-origin: top left;
+    }
+
+    .flap-lines::after {
+      right: 0;
+      transform: rotate(-36deg);
+      transform-origin: top right;
+    }
+
+    .envelope-title-area {
+      text-align: center;
+      margin-top: 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .envelope-title {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 38px;
+      color: #3f4f41;
+      letter-spacing: 0.4px;
+    }
+
+    .tap-hint {
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(47, 61, 49, 0.75);
+      letter-spacing: 0.4px;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 3;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid var(--seal-rim);
+      background: radial-gradient(circle at 35% 30%, #f8dad6, var(--seal-blush) 62%, #dfa69e 100%);
+      box-shadow:
+        0 12px 24px rgba(45, 59, 47, 0.25),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .seal-monogram {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #8c4d45;
+      letter-spacing: 1px;
+    }
+
+    .envelope-footer-note {
+      font-size: 12px;
+      color: rgba(47, 61, 49, 0.72);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Invitation Scroll Page */
+    .invite-page {
+      padding-bottom: 84px;
+    }
+
+    .hero-illustration-band {
+      background: linear-gradient(180deg, #fffdf9 0%, #f5efe6 100%);
+      padding: 46px 20px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(90, 43, 70, 0.08);
+    }
+
+    .top-blessing {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      color: var(--plum);
+      margin-bottom: 10px;
+    }
+
+    .scene-svg {
+      width: 100%;
+      max-width: 370px;
+      height: 190px;
+      margin: 0 auto 12px;
+      display: block;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(90, 43, 70, 0.08);
+    }
+
+    .hero-parents {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .couple-display {
+      font-family: "Great Vibes", cursive;
+      font-size: 46px;
+      line-height: 1.1;
+      font-weight: 400;
+      color: var(--plum);
+    }
+
+    .sub-invite {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-block {
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(44, 38, 37, 0.07);
+    }
+
+    .joy-line {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .script-heading {
+      font-family: "Great Vibes", cursive;
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--plum);
+      margin-bottom: 14px;
+    }
+
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 140, 27, 0.35);
+      box-shadow: 0 6px 18px rgba(242, 140, 27, 0.14);
+    }
+
+    .scratch-under {
+      position: absolute;
+      inset: 0;
+      background: #fff8ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--plum);
+      letter-spacing: 0.5px;
+    }
+
+    canvas#barScratch {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .couple-sketch {
+      width: 165px;
+      height: 155px;
+      margin: 8px auto 14px;
+      display: block;
+    }
+
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .time-tile {
+      background: #fff;
+      border: 1px solid rgba(90, 43, 70, 0.12);
+      border-radius: 10px;
+      padding: 10px 4px;
+    }
+
+    .time-val {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--plum);
+      line-height: 1.1;
+    }
+
+    .time-unit {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .save-date-kicker {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .events-heading {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #96632a;
+      margin-bottom: 14px;
+    }
+
+    .event-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .event-tab {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(150, 99, 42, 0.25);
+      background: #fff;
+      color: #6d4c26;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .event-tab.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .event-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(44, 38, 37, 0.1);
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .event-banner {
+      padding: 18px 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #d87a2e, #b34252);
+    }
+
+    .event-banner.nikah-theme {
+      background: linear-gradient(135deg, #1f4738, #3d735c);
+    }
+
+    .event-banner.baraat-theme {
+      background: linear-gradient(135deg, #7c1d2b, #c25b28);
+    }
+
+    .event-banner.walima-theme {
+      background: linear-gradient(135deg, #272238, #58355e);
+    }
+
+    .event-name-script {
+      font-family: "Great Vibes", cursive;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .event-tagline {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 15px;
+      opacity: 0.94;
+      margin-top: 2px;
+    }
+
+    .event-body {
+      padding: 18px 16px 20px;
+    }
+
+    .event-when {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .event-time-loc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+
+    .event-dress-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #96632a;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .event-dress-val {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .family-box {
+      background: #fff;
+      border: 1px solid rgba(90, 43, 70, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .family-box-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--plum);
+      margin-bottom: 6px;
+    }
+
+    .family-names {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .venue-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .map-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(44, 38, 37, 0.12);
+      background: #eef3ec;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .map-visual {
+      height: 135px;
+      background:
+        linear-gradient(135deg, rgba(167, 184, 168, 0.45), rgba(248, 246, 242, 0.85)),
+        repeating-linear-gradient(0deg, transparent, transparent 22px, rgba(90, 43, 70, 0.08) 23px),
+        repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(90, 43, 70, 0.08) 23px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .map-pin {
+      background: var(--plum);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .map-caption {
+      padding: 12px 14px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-caption strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .map-caption span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .directions-btn {
+      display: inline-block;
+      background: var(--amber);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .directions-btn:hover {
+      background: var(--amber-dark);
+    }
+
+    .bottom-domain-pill {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(44, 38, 37, 0.14);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Optional MP3 song element: put your wedding song URL/path in src="" -->
+    <audio id="weddingSong" loop preload="auto" src=""></audio>
+
+    <button class="music-pill" id="musicBtn" type="button">
+      <span id="musicIcon">🎵</span>
+      <span id="musicLabel">Music On</span>
+    </button>
+
+    <!-- Sage Botanical Envelope Gate -->
+    <div class="envelope-gate" id="envelopeGate">
+      <div class="floral-corner floral-tl"></div>
+      <div class="floral-corner floral-tr"></div>
+      <div class="floral-corner floral-bl"></div>
+      <div class="floral-corner floral-br"></div>
+      <div class="flap-lines"></div>
+
+      <div class="envelope-title-area">
+        <div class="envelope-title">Wedding Invitation</div>
+        <div class="tap-hint">Tap the seal to open</div>
+      </div>
+
+      <button class="wax-seal-btn" id="sealOpenBtn" type="button" aria-label="Open wedding invitation">
+        <span class="seal-monogram">S &amp; M</span>
+      </button>
+
+      <div class="envelope-footer-note">Sahil &amp; Meerab • Barat 10 January</div>
+    </div>
+
+    <!-- Main Invitation Page -->
+    <main class="invite-page">
+      <section class="hero-illustration-band">
+        <div class="top-blessing">Bismillah-ir-Rahman-ir-Rahim</div>
+
+        <svg class="scene-svg" viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg" aria-label="Wedding scene illustration">
+          <rect width="380" height="190" fill="#fff9ef" />
+          <circle cx="315" cy="46" r="24" fill="#ffd98e" opacity="0.7" />
+          <path d="M0 148 Q95 128 190 146 T380 140 L380 190 L0 190 Z" fill="#dce7d8" />
+          <path d="M0 162 Q130 148 250 164 T380 158 L380 190 L0 190 Z" fill="#c7d9c2" />
+          <path d="M128 152 V86 A62 62 0 0 1 252 86 V152" fill="none" stroke="#c88d55" stroke-width="5" />
+          <circle cx="132" cy="96" r="10" fill="#f3a99e" />
+          <circle cx="152" cy="52" r="11" fill="#f7c297" />
+          <circle cx="190" cy="26" r="12" fill="#e87d67" />
+          <circle cx="228" cy="52" r="11" fill="#f7c297" />
+          <circle cx="248" cy="96" r="10" fill="#f3a99e" />
+          <circle cx="174" cy="108" r="9" fill="#5a2b46" />
+          <path d="M161 152 L166 119 H182 L187 152 Z" fill="#7c2d48" />
+          <circle cx="206" cy="106" r="9" fill="#3b2f2f" />
+          <path d="M194 152 L198 117 H214 L218 152 Z" fill="#463b52" />
+        </svg>
+
+        <p class="hero-parents">
+          Mr. &amp; Mrs. Tariq Mahmood &amp; Mr. &amp; Mrs. Salman Siddiqui<br />
+          Request the pleasure of your company at the Barat of
+        </p>
+
+        <h1 class="couple-display">Sahil &amp; Meerab</h1>
+        <p class="sub-invite">Barat on Saturday, 10 January</p>
+      </section>
+
+      <section class="card-block">
+        <p class="joy-line">With prayers &amp; joyful hearts, we invite you to</p>
+        <h2 class="script-heading">Scratch to reveal</h2>
+
+        <div class="scratch-box">
+          <div class="scratch-under">Barat • 10 January</div>
+          <canvas id="barScratch" width="340" height="58"></canvas>
+        </div>
+
+        <svg class="couple-sketch" viewBox="0 0 180 165" xmlns="http://www.w3.org/2000/svg" aria-label="Couple sketch">
+          <circle cx="90" cy="82" r="64" fill="#f7efe9" stroke="#d8b8a8" stroke-width="1.5" />
+          <circle cx="76" cy="64" r="11" fill="#6b384c" />
+          <path d="M58 118 Q64 78 76 78 Q88 78 94 118 Z" fill="#8b3f5b" />
+          <circle cx="105" cy="62" r="11" fill="#362c2e" />
+          <path d="M88 118 Q93 76 105 76 Q117 76 122 118 Z" fill="#43384f" />
+          <path d="M84 42 Q90 34 96 42 Q90 50 84 42 Z" fill="#e06a5b" />
+        </svg>
+
+        <div class="countdown-row">
+          <div class="time-tile">
+            <div class="time-val" id="daysVal">00</div>
+            <div class="time-unit">Days</div>
+          </div>
+          <div class="time-tile">
+            <div class="time-val" id="hoursVal">00</div>
+            <div class="time-unit">Hours</div>
+          </div>
+          <div class="time-tile">
+            <div class="time-val" id="minsVal">00</div>
+            <div class="time-unit">Mins</div>
+          </div>
+          <div class="time-tile">
+            <div class="time-val" id="secsVal">00</div>
+            <div class="time-unit">Secs</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-block">
+        <div class="save-date-kicker">Save the Date</div>
+        <h2 class="events-heading">Wedding Events</h2>
+
+        <div class="event-tabs" role="tablist">
+          <button class="event-tab" type="button" data-event="mehndi">Mehndi</button>
+          <button class="event-tab" type="button" data-event="nikah">Nikah</button>
+          <button class="event-tab active" type="button" data-event="baraat">Barat</button>
+          <button class="event-tab" type="button" data-event="walima">Walima</button>
+        </div>
+
+        <div class="event-card" id="eventCard">
+          <div class="event-banner baraat-theme" id="eventBanner">
+            <div class="event-name-script" id="eventTitle">Barat</div>
+            <div class="event-tagline" id="eventTagline">Rukhsati &amp; joyful Barat celebration</div>
+          </div>
+          <div class="event-body">
+            <div class="event-when" id="eventDate">Saturday, 10 January</div>
+            <div class="event-time-loc" id="eventTimeLoc">2:00 PM onwards • Grand Royal Marquee</div>
+            <div class="event-dress-label">Dress Code</div>
+            <div class="event-dress-val" id="eventDress">Traditional Shalwar Kameez / Sherwani / Formal</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-block">
+        <h2 class="script-heading" style="font-size: 36px;">The Families</h2>
+
+        <div class="family-box">
+          <div class="family-box-title">Groom's Family (Sahil)</div>
+          <div class="family-names">
+            Mr. &amp; Mrs. Tariq Mahmood<br />
+            With Bilal Mahmood &amp; Hina Mahmood
+          </div>
+        </div>
+
+        <div class="family-box">
+          <div class="family-box-title">Bride's Family (Meerab)</div>
+          <div class="family-names">
+            Mr. &amp; Mrs. Salman Siddiqui<br />
+            With Zain Siddiqui &amp; Mahnoor Siddiqui
+          </div>
+        </div>
+      </section>
+
+      <section class="card-block">
+        <h2 class="venue-title">Where We Celebrate</h2>
+
+        <div class="map-card">
+          <div class="map-visual">
+            <div class="map-pin">📍 Grand Royal Marquee</div>
+          </div>
+          <div class="map-caption">
+            <div>
+              <strong>Grand Royal Marquee</strong>
+              <span>Canal Road, Main Boulevard • Barat 10 January</span>
+            </div>
+          </div>
+        </div>
+
+        <a
+          class="directions-btn"
+          href="https://maps.google.com/?q=Grand+Royal+Marquee"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get Directions
+        </a>
+      </section>
+    </main>
+
+    <div class="bottom-domain-pill">sahil-meerab-10jan.invite</div>
+  </div>
+
+  <script>
+    const audioEl = document.getElementById("weddingSong");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+
+    let ctx = null;
+    let isPlaying = false;
+    let loopTimer = null;
+
+    const melodyNotes = [
+      { f: 587.33, d: 0.28 },
+      { f: 659.25, d: 0.28 },
+      { f: 783.99, d: 0.34 },
+      { f: 880.0,  d: 0.38 },
+      { f: 783.99, d: 0.28 },
+      { f: 659.25, d: 0.28 },
+      { f: 587.33, d: 0.45 },
+      { f: 440.0,  d: 0.45 },
+    ];
+
+    function playMelodyCycle() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+      }
+      if (ctx.state === "suspended") {
+        ctx.resume();
+      }
+
+      let cursor = ctx.currentTime + 0.04;
+      melodyNotes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n.f, cursor);
+
+        gain.gain.setValueAtTime(0.0001, cursor);
+        gain.gain.exponentialRampToValueAtTime(0.04, cursor + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, cursor + n.d);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(cursor);
+        osc.stop(cursor + n.d + 0.02);
+        cursor += n.d + 0.04;
+      });
+    }
+
+    function startWeddingMusic() {
+      isPlaying = true;
+      musicIcon.textContent = "🎶";
+      musicLabel.textContent = "Music On";
+
+      if (audioEl.src && audioEl.src.trim() !== "") {
+        audioEl.play().catch(() => {});
+      } else {
+        playMelodyCycle();
+        clearInterval(loopTimer);
+        loopTimer = setInterval(playMelodyCycle, 2900);
+      }
+    }
+
+    function stopWeddingMusic() {
+      isPlaying = false;
+      musicIcon.textContent = "🔇";
+      musicLabel.textContent = "Muted";
+      audioEl.pause();
+      clearInterval(loopTimer);
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopWeddingMusic();
+      } else {
+        startWeddingMusic();
+      }
+    });
+
+    const envelopeGate = document.getElementById("envelopeGate");
+    const sealOpenBtn = document.getElementById("sealOpenBtn");
+
+    sealOpenBtn.addEventListener("click", () => {
+      startWeddingMusic();
+      envelopeGate.classList.add("hidden");
+    });
+
+    const scratchCanvas = document.getElementById("barScratch");
+    const sCtx = scratchCanvas.getContext("2d");
+    let scratching = false;
+
+    function paintScratchFoil() {
+      sCtx.globalCompositeOperation = "source-over";
+      const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+      grad.addColorStop(0, "#f59d2d");
+      grad.addColorStop(0.5, "#f28c1b");
+      grad.addColorStop(1, "#e27608");
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      sCtx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      sCtx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("✨ Scratch here to reveal Barat date ✨", scratchCanvas.width / 2, scratchCanvas.height / 2);
+    }
+
+    function scratchPoint(e) {
+      if (!scratching) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
+      const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
+
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.beginPath();
+      sCtx.arc(x, y, 16, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+
+    paintScratchFoil();
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      scratching = true;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      scratchPoint(e);
+    });
+    scratchCanvas.addEventListener("pointermove", scratchPoint);
+    scratchCanvas.addEventListener("pointerup", () => {
+      scratching = false;
+    });
+
+    function getNextJan10() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 0, 10, 14, 0, 0);
+      if (target <= now) {
+        target = new Date(now.getFullYear() + 1, 0, 10, 14, 0, 0);
+      }
+      return target;
+    }
+
+    const baratTarget = getNextJan10();
+
+    function tickCountdown() {
+      const diff = Math.max(0, baratTarget - new Date());
+      document.getElementById("daysVal").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hoursVal").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minsVal").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("secsVal").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    const eventData = {
+      mehndi: {
+        title: "Mehndi",
+        tagline: "Henna, dholki & festive evening",
+        when: "Thursday, 8 January",
+        timeLoc: "8:00 PM onwards • Courtyard Lawn",
+        dress: "Vibrant Festive / Embroidered Wear",
+        theme: "mehndi-theme",
+      },
+      nikah: {
+        title: "Nikah",
+        tagline: "Sacred vows & family blessings",
+        when: "Friday, 9 January",
+        timeLoc: "4:30 PM onwards • Heritage Mosque & Hall",
+        dress: "Classic Modest / Traditional Attire",
+        theme: "nikah-theme",
+      },
+      baraat: {
+        title: "Barat",
+        tagline: "Rukhsati & joyful Barat celebration",
+        when: "Saturday, 10 January",
+        timeLoc: "2:00 PM onwards • Grand Royal Marquee",
+        dress: "Traditional Shalwar Kameez / Sherwani / Formal",
+        theme: "baraat-theme",
+      },
+      walima: {
+        title: "Walima",
+        tagline: "A reception of gratitude & dinner",
+        when: "Sunday, 11 January",
+        timeLoc: "8:00 PM onwards • Garden Banquet",
+        dress: "Elegant Formal / Evening Attire",
+        theme: "walima-theme",
+      },
+    };
+
+    const tabs = document.querySelectorAll(".event-tab");
+    const banner = document.getElementById("eventBanner");
+    const titleEl = document.getElementById("eventTitle");
+    const taglineEl = document.getElementById("eventTagline");
+    const dateEl = document.getElementById("eventDate");
+    const timeLocEl = document.getElementById("eventTimeLoc");
+    const dressEl = document.getElementById("eventDress");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const item = eventData[tab.dataset.event];
+        banner.className = `event-banner ${item.theme}`;
+        titleEl.textContent = item.title;
+        taglineEl.textContent = item.tagline;
+        dateEl.textContent = item.when;
+        timeLocEl.textContent = item.timeLoc;
+        dressEl.textContent = item.dress;
+      });
+    });
+  </script>
+</body>
+</html>
